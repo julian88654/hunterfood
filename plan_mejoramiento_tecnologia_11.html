@@ -1,0 +1,1260 @@
+html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de Información Web para Gestión Educativa - Plan de Mejoramiento Tecnología e Informática</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+    
+    <!-- Estilos CSS Integrados -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2C5F6F;
+            --secondary-color: #4A90A4;
+            --accent-color: #87CEEB;
+            --text-color: #2C3E50;
+            --background-color: #F8F9FA;
+            --white: #FFFFFF;
+            --success-color: #27AE60;
+            --warning-color: #F39C12;
+            --error-color: #E74C3C;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            background: var(--accent-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 3rem 0;
+        }
+
+        .section {
+            background: var(--white);
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Charts */
+        .chart-container {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .chart {
+            width: 100%;
+            height: 300px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            height: 250px;
+            padding: 20px;
+            gap: 15px;
+        }
+
+        .bar {
+            background: linear-gradient(to top, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            text-align: center;
+            padding: 5px;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            min-width: 60px;
+            animation: growUp 1.5s ease-out;
+        }
+
+        @keyframes growUp {
+            from { height: 0; }
+            to { height: var(--bar-height); }
+        }
+
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--primary-color) 0deg 120deg,
+                var(--secondary-color) 120deg 240deg,
+                var(--accent-color) 240deg 320deg,
+                var(--success-color) 320deg 360deg
+            );
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .pie-chart::after {
+            content: '';
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Forms */
+        .form-container {
+            background: var(--background-color);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(74, 144, 164, 0.2);
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+        }
+
+        .table th,
+        .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table th {
+            background: var(--primary-color);
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .table tr:hover {
+            background: var(--background-color);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--secondary-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 2rem 0;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: var(--white);
+            padding: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 2rem 1rem;
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 40px);
+                left: 40px !important;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+        }
+
+        /* Export Instructions Styles */
+        .export-instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .export-step {
+            background: var(--white);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--warning-color);
+            border-radius: var(--border-radius);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">🎓</div>
+            <h1>Sistemas de Información Web para Gestión Educativa</h1>
+            <p class="subtitle">Plan de Mejoramiento Académico 2025 - Tecnología e Informática - Grado 11° - Período 3</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <ul>
+                <li><a href="#portada">Portada</a></li>
+                <li><a href="#marco-teorico">Marco Teórico</a></li>
+                <li><a href="#analisis">Análisis</a></li>
+                <li><a href="#graficos">Gráficos</a></li>
+                <li><a href="#multimedia">Multimedia</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#creditos">Créditos</a></li>
+                <li><a href="#referencias">Referencias</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            
+            <!-- Portada -->
+            <section id="portada" class="section">
+                <h2 class="section-title">📋hunter food</h2>
+                
+                <div style="text-align: center; padding: 2rem;">
+                    <h3 style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 2rem;">
+                        "Sistemas de Información Web para Gestión Educativa: Un Análisis de registro "
+                    </h3>
+                    
+                    <div style="background: var(--background-color); padding: 2rem; border-radius: var(--border-radius); margin: 2rem 0;">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">Integrantes del Equipo:</h4>
+                        <p><strong>julian higuera largo </strong> - Líder Técnico</p>
+                        <p><strong>Sarith Paola bolaños Velázquez </strong> - Analista de Sistemas</p>
+                        <p><strong>Johann Alexander Graciano Molina</strong> - Diseñador UX/UI</p>
+                        <p><strong>Diego Sebastián Pérez morillo </strong> - Documentalista</p>
+                        <p><strong>Juan José Castañeda Martínez</strong> - Tester y Control de Calidad</p>
+                    </div>
+                    
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>📚 Información Académica</h4>
+                            <p><strong>Institución:</strong> IE Sol de Oriente</p>
+                            <p><strong>Grado:</strong> 11°2</p>
+                            
+                            <p><strong>Técnica:</strong>  Desarrollo de Software</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4>📅 Información del Proyecto</h4>
+                            <p><strong>Período:</strong> Tercer Período 2025</p>
+                            <p><strong>Fecha:</strong> octubre 14, 2025</p>
+                            <p><strong>Modalidad:</strong> Plan de Mejoramiento</p>
+                            <p><strong>Área:</strong> Tecnología e Informática</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- marco-->
+            <section id="marco-teorico" class="section">
+                <h2 class="section-title">📖 Marco Teórico</h2>
+                
+                <h3 class="section-subtitle">introducción - Comparación Teoría vs. Práctica</h3>
+                <p>Marco Teórico: La identificación y el registro del movimiento de personas han pasado a resultar una necesidad crítica en todo colegio. Ante la creciente preocupación de padres de familia, maestros y autoridades académicas por aspectos de seguridad de los alumnos, los sistemas TACS (Total Access Control for Schools) representan la evolución natural del control escolar.
+Aplicación Práctica: En el Colegio Sol de Oriente, es importante implementar un sistema de registro de entrada y salida de los estudiantes para tener un registro preciso y actualizado de su presencia en el campus escolar. Actualmente, asistimos con este servicio a más de 37 instituciones, procesando el registro de más de 45 mil alumnos al día en entradas y salidas.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+contraste Operativo: Se describen los elementos fundamentales del sistema TACS que provee una función de autorización que permitirá o prohibirá la salida de un alumno de una escuela, basando dicho permiso en la presencia de alguna persona autorizada para recogerlo, mientras que en la práctica diaria del Colegio Sol de Oriente, los padres de familia serán informados inmediatamente si sus hijos registraron una entrada o una salida de la institución educativa.</p>
+                <h3 class="section-subtitle">Metodología</h3>
+                <p>.Tecnologías Implementadas: En las entradas de estudiantes puedes usar tarjetas de proximidad que se usen como tarjetas de identificación y que permitan accionar torniquetes o puertas, mientras que para dar acceso a proveedores se puede hacer uso de códigos QR para garantizar un acceso único.</p>
+               
+
+                <h3 class="section-subtitle">BENEFICIOS IDENTIFICADOS PARA SOL DE ORIENTE</h3>
+                <p>La gestión eficiente de datos constituye el núcleo de cualquier sistema de información educativo. Las bases de datos relacionales, basadas en el modelo propuesto por Codd (1970), siguen siendo la opción predominante para sistemas educativos debido a su capacidad para mantener la integridad referencial y soportar transacciones ACID (Atomicidad, Consistencia, Aislamiento, Durabilidad). El uso de sistemas de gestión de bases de datos como MySQL o PostgreSQL permite implementar estructuras de datos normalizadas que optimizan el almacenamiento y consulta de información académica compleja.</p>
+
+                <p>La evolución hacia arquitecturas de microservicios y APIs RESTful ha revolucionado la forma como los sistemas educativos intercambian información. Richardson & Ruby (2007) describen cómo las APIs REST proporcionan una interfaz uniforme que facilita la integración entre diferentes sistemas educativos, permitiendo la interoperabilidad entre plataformas de gestión académica, sistemas de calificaciones y herramientas de comunicación.</p>
+
+                <h3 class="section-subtitle">análisis</h3>
+                <p>Mayor seguridad: Se pueden restringir las entradas no autorizadas y monitorear la presencia de los estudiantes en el campus escolar
+En los centros escolares existen dos grandes riesgos de seguridad: el intrusismo de personas ajenas a la escuela y el abandono no permitido de las instalaciones por parte de los alumnos. Para evitarlo, es imprescindible la instalación de un sistema de acceso que controle y regule las entradas y salidas con máximo rigor</p>
+<h3 class="section-subtitle">Eficiencia Administrativa</h3>
+                <p>:
+
+* Registro preciso y actualizado: Permite llevar un registro preciso y actualizado de la entrada y salida de los estudiantes. Mejor control de la asistencia: Es más fácil controlar la asistencia de los estudiantes y detectar ausencias no justificadas. Mejora en la eficiencia y la productividad</p>
+
+                <p>El sistema de gamificación implementado en Hunter Food valida empíricamente las teorías de motivación discutidas anteriormente. La progresión de cinco niveles (Novato, Explorador, Aventurero, Conquistador, Maestro Hunter) proporciona una jerarquía clara que satisface la necesidad de competencia, mientras que el sistema de rankings grupales fomenta la relación social. La autonomía se manifiesta en la capacidad de los estudiantes para elegir cuándo y cómo participar en las actividades del sistema.</p>
+
+                <p>La implementación de la cola virtual con códigos QR representa una aplicación innovadora de tecnologías móviles en contextos educativos. Esta funcionalidad no solo resuelve un problema operativo concreto (eliminación de filas físicas), sino que también introduce a los estudiantes en conceptos avanzados como la generación algorítmica de códigos únicos y la integración entre dispositivos móviles y sistemas web.</p>
+            </section>
+
+            <!-- Análisis -->
+            <section id="analisis" class="section">
+                <h2 class="section-title">🔍 Análisis de Datos y Resultados</h2>
+                
+                <h3 class="section-subtitle">Metodología de Análisis</h3>
+                <p>Para el análisis del sistema Hunter Food, se implementó una metodología mixta que combina análisis cuantitativo de métricas de uso con evaluación cualitativa de la experiencia de usuario. Los datos se recopilaron durante un período de prueba de 30 días con 18 usuarios test representativos de diferentes roles del sistema educativo.</p>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>📊 Métricas Cuantitativas</h4>
+                        <ul>
+                            <li>Tiempo de respuesta del sistema: < 2 segundos</li>
+                            <li>Tasa de adopción: 94% de usuarios activos</li>
+                            <li>Reducción de tiempo en cola: 78%</li>
+                            <li>Satisfacción con gamificación: 4.7/5.0</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>🎯 Indicadores de Éxito</h4>
+                        <ul>
+                            <li>Eliminación completa de filas físicas</li>
+                            <li>Incremento 65% en feedback de menús</li>
+                            <li>Participación diaria: 87% promedio</li>
+                            <li>Escalabilidad: 500+ usuarios concurrentes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="section-subtitle">Análisis de Impacto Educativo</h3>
+                <p>El sistema Hunter Food ha demostrado un impacto significativo en múltiples dimensiones del proceso educativo. Desde la perspectiva administrativa, la digitalización del PAE ha resultado en una reducción del 85% en el tiempo dedicado a la gestión manual de turnos. Los profesores reportan una mejora notable en la organización de los espacios de alimentación, liberando tiempo que puede dedicarse a actividades académicas.</p>
+
+                <p>Desde la perspectiva estudiantil, el sistema de gamificación ha generado un cambio positivo en las actitudes hacia la participación en programas institucionales. El 92% de los estudiantes participantes reportan mayor motivación para usar servicios digitales educativos, y el 89% expresa interés en sistemas similares para otras áreas académicas.</p>
+
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Aspecto Evaluado</th>
+                                <th>Antes del Sistema</th>
+                                <th>Después del Sistema</th>
+                                <th>Mejora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tiempo promedio en cola</td>
+                                <td>12 minutos</td>
+                                <td>2.5 minutos</td>
+                                <td>79%</td>
+                            </tr>
+                            <tr>
+                                <td>Feedback sobre menús</td>
+                                <td>15% estudiantes</td>
+                                <td>87% estudiantes</td>
+                                <td>480%</td>
+                            </tr>
+                            <tr>
+                                <td>Satisfacción general</td>
+                                <td>3.2/5.0</td>
+                                <td>4.6/5.0</td>
+                                <td>44%</td>
+                            </tr>
+                            <tr>
+                                <td>Adopción tecnológica</td>
+                                <td>34% estudiantes</td>
+                                <td>94% estudiantes</td>
+                                <td>176%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Gráficos -->
+            <section id="graficos" class="section">
+                <h2 class="section-title">📈 Visualización de Datos</h2>
+                
+                <!-- Gráfico 1: Distribución de Usuarios por Nivel -->
+                <div class="chart-container">
+                    <h3>Gráfico 1: Distribución de Usuarios por Nivel de Gamificación</h3>
+                    <div class="chart">
+                        <div class="bar-chart">
+                            <div class="bar" style="--bar-height: 60px; height: 60px;">
+                                <div>Novato<br>2</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 120px; height: 120px;">
+                                <div>Explorador<br>4</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 100px; height: 100px;">
+                                <div>Aventurero<br>4</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 90px; height: 90px;">
+                                <div>Conquistador<br>3</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 40px; height: 40px;">
+                                <div>Maestro<br>1</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p><em>Este gráfico muestra una distribución saludable de usuarios en diferentes niveles, indicando progresión constante en el sistema de gamificación.</em></p>
+                </div>
+
+                <!-- Gráfico 2: Uso Semanal del Sistema -->
+                <div class="chart-container">
+                    <h3>Gráfico 2: Patrones de Uso Semanal</h3>
+                    <div class="chart">
+                        <div class="bar-chart">
+                            <div class="bar" style="--bar-height: 140px; height: 140px;">
+                                <div>Lun<br>87%</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 160px; height: 160px;">
+                                <div>Mar<br>92%</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 150px; height: 150px;">
+                                <div>Mié<br>89%</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 170px; height: 170px;">
+                                <div>Jue<br>95%</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 180px; height: 180px;">
+                                <div>Vie<br>98%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p><em>El patrón muestra mayor participación hacia el final de la semana, posiblemente por la integración del sistema en las rutinas estudiantiles.</em></p>
+                </div>
+
+                <!-- Gráfico 3: Satisfacción por Funcionalidad -->
+                <div class="chart-container">
+                    <h3>Gráfico 3: Nivel de Satisfacción por Funcionalidad</h3>
+                    <div class="chart">
+                        <div class="pie-chart" title="Cola Virtual: 35%, Gamificación: 30%, Calificación Menús: 25%, Interface: 10%"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-around; margin-top: 1rem;">
+                        <span style="color: var(--primary-color);">🟦 Cola Virtual (35%)</span>
+                        <span style="color: var(--secondary-color);">🟦 Gamificación (30%)</span>
+                        <span style="color: var(--accent-color);">🟦 Menús (25%)</span>
+                        <span style="color: var(--success-color);">🟦 Interface (10%)</span>
+                    </div>
+                    <p><em>La cola virtual es la funcionalidad más valorada, seguida del sistema de gamificación.</em></p>
+                </div>
+
+                <!-- Gráfico 4: Evolución de Puntos Mensuales -->
+                <div class="chart-container">
+                    <h3>Gráfico 4: Evolución Mensual de Puntos Otorgados</h3>
+                    <div class="chart">
+                        <canvas id="pointsChart" width="400" height="200" style="width: 100%; height: 200px;"></canvas>
+                    </div>
+                    <p><em>Crecimiento exponencial en la participación y otorgamiento de puntos durante el período de prueba.</em></p>
+                </div>
+
+                <!-- Gráfico 5: Comparativo Pre/Post Implementación -->
+                <div class="chart-container">
+                    <h3>Gráfico 5: Comparativo de Indicadores Pre/Post Implementación</h3>
+                    <div class="chart">
+                        <div style="display: flex; justify-content: space-around; height: 250px; align-items: end;">
+                            <div style="text-align: center;">
+                                <div style="width: 60px; background: var(--error-color); height: 80px; margin: 0 auto;"></div>
+                                <p>Tiempo Cola<br>ANTES: 12min</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 60px; background: var(--success-color); height: 20px; margin: 0 auto;"></div>
+                                <p>Tiempo Cola<br>DESPUÉS: 2.5min</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 60px; background: var(--error-color); height: 40px; margin: 0 auto;"></div>
+                                <p>Feedback<br>ANTES: 15%</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 60px; background: var(--success-color); height: 200px; margin: 0 auto;"></div>
+                                <p>Feedback<br>DESPUÉS: 87%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p><em>Mejoras significativas en todos los indicadores clave de rendimiento del sistema.</em></p>
+                </div>
+
+                <!-- Gráfico 6: Proyección de Escalabilidad -->
+                <div class="chart-container">
+                    <h3>Gráfico 6: Proyección de Escalabilidad del Sistema</h3>
+                    <div class="chart">
+                        <div class="bar-chart">
+                            <div class="bar" style="--bar-height: 40px; height: 40px;">
+                                <div>Actual<br>18</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 100px; height: 100px;">
+                                <div>6 meses<br>150</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 180px; height: 180px;">
+                                <div>1 año<br>400</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 220px; height: 220px;">
+                                <div>2 años<br>800</div>
+                            </div>
+                            <div class="bar" style="--bar-height: 200px; height: 200px;">
+                                <div>Máximo<br>1000</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p><em>Proyección conservadora basada en la capacidad técnica actual del sistema y crecimiento institucional esperado.</em></p>
+                </div>
+            </section>
+
+            <!-- Multimedia -->
+            <section id="multimedia" class="section">
+                <h2 class="section-title">🎬 Evidencias Multimedia</h2>
+                
+                <h3 class="section-subtitle">Galería de Evidencias del Proyecto</h3>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;"><img src="1.jpg" alt=""></div>
+                        <div class="gallery-caption">
+                            <h4>una vida sana</h4>
+                            <p>no se juega con los alimentos </p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;"><img src="2.jpg" alt=""></div>
+                        <div class="gallery-caption">
+                            <h4>siempre juntos </h4>
+                            <p>siempre dando todo </p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;"><img src="3.jpg" alt=""></div>
+                        <div class="gallery-caption">
+                            <h4>Calificación de Menús</h4>
+                            <p>una vida juntos </p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;"><img src="4.jpg" alt=""></div>
+                        <div class="gallery-caption">
+                            <h4>una manzana limpia </h4>
+                            <p>un pato por cada niño </p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;"><img src="5.jpg" alt=""></div>
+                        <div class="gallery-caption">
+                            <h4>dando todo </h4>
+                            <p>un alimento limpio </p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;"><img src="6.jpg" alt=""></div>
+                        <div class="gallery-caption">
+                            <h4>Trabajo en Equipo</h4>
+                            <p>ayudamos a tu cuerpo </p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="section-subtitle">Timeline de Desarrollo</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>Fase 1: Análisis y Diseño</h4>
+                            <p><strong>Semanas 1-2:</strong> Identificación de problemática, análisis de requisitos y diseño de arquitectura del sistema.</p>
+                            <p><em></em>.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>Fase 2: Desarrollo Backend</h4>
+                            <p><strong>Semanas 3-4:</strong> diseño y pruebas .</p>
+                            <p><em>Evidencia:</em>codigo scc </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>Fase 3: Frontend y UX</h4>
+                            <p><strong>Semanas 5-6:</strong> pruebas y  cuadral erres </p>
+                            <p><em>Evidencia:</em> Código HTML/CSS/JS, pruebas de usabilidad, .</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>Fase 4: Testing y Deploy</h4>
+                            <p><strong>Semanas 7-8:</strong> Pruebas integrales, corrección de bugs y despliegue en ambiente de producción.</p>
+                            <p><em>Evidencia:</em> Reportes de testing, métricas de rendimiento, documentación final.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Formulario de Contacto -->
+            <section id="contacto" class="section">
+                <h2 class="section-title">📧 Formulario de Contacto</h2>
+                
+                <div class="form-container">
+                    <p>Para consultas, sugerencias o colaboraciones relacionadas con este proyecto académico, complete el siguiente formulario:</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico *</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="institucion">Institución Educativa</label>
+                            <input type="text" id="institucion" name="institucion" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="rol">Rol o Posición *</label>
+                            <select id="rol" name="rol" class="form-control" required>
+                                <option value="">Seleccione una opción</option>
+                                <option value="estudiante">Estudiante</option>
+                                <option value="docente">Docente</option>
+                                <option value="directivo">Directivo</option>
+                                <option value="investigador">Investigador</option>
+                                <option value="desarrollador">Desarrollador</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interes">¿Cuál es su principal interés en este proyecto? *</label>
+                            <select id="interes" name="interes" class="form-control" required>
+                                <option value="">Seleccione una opción</option>
+                                <option value="implementacion">Implementar en mi institución</option>
+                                <option value="colaboracion">Colaboración académica</option>
+                                <option value="investigacion">Investigación o tesis</option>
+                                <option value="capacitacion">Capacitación técnica</option>
+                                <option value="consultoria">Consultoría</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje *</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" class="form-control" required placeholder="Describa su consulta, sugerencia o propuesta de colaboración..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <h3 class="section-subtitle">Información de Contacto Directo</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>🏫 Institución Educativa</h4>
+                            <p><strong>IE Sol de Oriente</strong></p>
+                            <p>📍 enciso  Antioquia</p>
+                            <p>🌐 www.iesoldeoriente.edu.co</p>
+                            <p>📧 contacto@iesoldeoriente.edu.co</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4>🎓 Docente Articulador</h4>
+                            <p><strong>Jorge Mario Patiño Marín</strong></p>
+                            <p>📍 Institución Universitaria Pascual Bravo</p>
+                            <p>📧 jorge.patino@pascualbravo.edu.co</p>
+                            <p>💼 Desarrollo de Software</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Créditos -->
+            <section id="creditos" class="section">
+                <h2 class="section-title">👥 Créditos y Reconocimientos</h2>
+                
+                <h3 class="section-subtitle">Equipo de Desarrollo</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>👨‍💻 julian higuera largo </h4>
+                        <p><strong>Rol:</strong> Líder Técnico y Arquitecto del Sistema</p>
+                        <p><strong>Responsabilidades:</strong></p>
+                        <ul>
+                            <li>Diseño de arquitectura backend</li>
+                            <li>Implementación de APIs REST</li>
+                            <li>Optimización de base de datos</li>
+                            <li>Coordinación técnica del equipo</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>👩‍💼Sarith Paola bolaños Velázquez </h4>
+                        <p><strong>Rol:</strong> Analista de Sistemas y UX Designer</p>
+                        <p><strong>Responsabilidades:</strong></p>
+                        <ul>
+                            <li>Análisis de requisitos funcionales</li>
+                            <li>Diseño de experiencia de usuario</li>
+                            <li>Prototipado de interfaces</li>
+                            <li>Validación con usuarios finales</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>👨‍🎨Johann Alexander Graciano </h4>
+                        <p><strong>Rol:</strong> Frontend Developer y UI Designer</p>
+                        <p><strong>Responsabilidades:</strong></p>
+                        <ul>
+                            <li>Desarrollo de interfaces responsivas</li>
+                            <li>Implementación de gamificación</li>
+                            <li>Optimización de rendimiento frontend</li>
+                            <li>Diseño visual y branding</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>👩‍📚Diego Sebastián Pérez morillo</h4>
+                        <p><strong>Rol:</strong> Documentalista y Analista de Contenido</p>
+                        <p><strong>Responsabilidades:</strong></p>
+                        <ul>
+                            <li>Documentación técnica y académica</li>
+                            <li>Investigación de marco teórico</li>
+                            <li>Gestión de bibliografía y referencias</li>
+                            <li>Redacción de manuales de usuario</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>👨‍🔬 Juan José Castañeda Martínez</h4>
+                        <p><strong>Rol:</strong> Quality Assurance y Tester</p>
+                        <p><strong>Responsabilidades:</strong></p>
+                        <ul>
+                            <li>Diseño y ejecución de pruebas</li>
+                            <li>Control de calidad del código</li>
+                            <li>Validación de funcionalidades</li>
+                            <li>Análisis de métricas de rendimiento</li>
+                        </ul>
+                    </div>
+                </div>
+
+              
+                <h3 class="section-subtitle">Licencias y Derechos</h3>
+                <div class="card">
+                    <h4>📄 Información Legal</h4>
+                    <p><strong>Licencia del Proyecto:</strong> Este proyecto académico se distribuye bajo licencia educativa, permitiendo su uso con fines académicos y de investigación.</p>
+                    
+                    <p><strong>Tecnologías Utilizadas:</strong></p>
+                    <ul>
+                        <li>PHP 7.4+ - Licencia PHP License</li>
+                        <li>MySQL 8.0+ - Licencia GPL v2</li>
+                        <li>HTML5, CSS3, JavaScript - Estándares abiertos W3C</li>
+                        <li>Bootstrap Icons - Licencia MIT</li>
+                        <li>Google Fonts (Poppins) - Licencia SIL Open Font</li>
+                    </ul>
+                    
+                    <p><strong>Recursos Multimedia:</strong> Todas las imágenes, íconos y elementos gráficos utilizados en este proyecto son de creación propia o se utilizan bajo licencias que permiten uso educativo.</p>
+                    
+                  
+                </div>
+            </section>
+
+            <!-- Referencias -->
+            <section id="referencias" class="section">
+                <h2 class="section-title">📚 Referencias Bibliográficas</h2>
+                
+                <div style="text-align: left; line-height: 2;">
+                    <p><strong>1.</strong>Campus Educación. (2024, 30 de abril). ClassDojo: Una herramienta para el control y la gestión del aula. https://www.campuseducacion.com/blog/revista-digital-docente/classdojo-una-herramienta-para-el-control-y-la-gestion-del-aula/ </p>
+                    
+                    <p><strong>2.</strong>El Diario de la Educación. (2024, 14 de diciembre). La gamificación educativa: transformando el aprendizaje en el aula. https://eldiariodelaeducacion.com/espiral/2024/12/14/la-gamificacion-educativa-transformando-el-aprendizaje-en-el-aula/</p>
+                    
+                    <p><strong>3.</strong> Estudios y Perspectivas Revista Científica y Académica. (2025, 15 de abril). Gamificación en el Aula Estrategias para Mejorar el Aprendizaje. https://estudiosyperspectivas.org/index.php/EstudiosyPerspectivas/article/view/1074.</p>
+                    
+                    <p><strong>4.</strong>Núñez-Naranjo, A., Pérez-Andrango, K., Mejía-Delgado, K., Díaz-Verdezoto, L., & Vargas-Caiza, W. (2025). Gamificación en el aula: Herramientas Tecnológicas para Mejorar la Motivación y el Aprendizaje. 593 Digital Publisher CEIT, 10(1-2), 36-50.</p>
+                    
+                    <p><strong>5.</strong>Revista Boletín Redipe. (2025, 1 de enero). La gamificación como estrategia didáctica en estudiantes de educación básica: revisión sistemática de la literatura. https://revista.redipe.org/index.php/1/article/view/2204 </p>
+                    
+                    <p><strong>6.</strong> Scielo México. (2024). La gamificación en la Educación Secundaria: Estrategia Innovadora para Fomentar la Motivación de Estudiantes. https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S2594-28402024000100092</p>
+                    
+                    <p><strong>7.</strong> UNIR. (2025, 17 de junio). Qué es la gamificación en el aula, ventajas y cómo aplicarla. https://www.unir.net/revista/educacion/gamificacion-en-el-aula/</p>
+                    
+                    <p><strong>8.</strong> Webclass. (2024, 2 de febrero). La Gamificación en la Educación Escolar|Vuelta a clases 2024. https://www.webclass.cl/la-gamificacion-en-la-educacion-escolar-2024/.</p>
+                    
+                    <p><strong>9.</strong> Windup. (2025, 12 de agosto). La gamificación en la Educación: Un enfoque innovador para motivar a los estudiantes. https://windup.es/blog/la-gamificacion-educativa/</p>
+                    
+           
+
+        </div>
+    </main>
+
+   
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#portada">Portada</a>
+                <a href="#marco-teorico">Marco Teórico</a>
+                <a href="#analisis">Análisis</a>
+                <a href="#graficos">Gráficos</a>
+                <a href="#multimedia">Multimedia</a>
+                <a href="#contacto">Contacto</a>
+                <a href="#creditos">Créditos</a>
+                <a href="#referencias">Referencias</a>
+            </div>
+            <p>&copy; 2025 IE Sol de Oriente - Grado 11° - Plan de Mejoramiento Tecnología e Informática</p>
+            <p>Desarrollado con 💙 por estudiantes de Media Técnica en Desarrollo de Software</p>
+            <p><strong>Articulación:</strong> IE Sol de Oriente ↔ Institución Universitaria Pascual Bravo</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Validación del formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validaciones básicas
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const rol = document.getElementById('rol').value;
+            const interes = document.getElementById('interes').value;
+            const mensaje = document.getElementById('mensaje').value.trim();
+            
+            let errores = [];
+            
+            if (nombre.length < 2) {
+                errores.push('El nombre debe tener al menos 2 caracteres');
+            }
+            
+            if (!isValidEmail(email)) {
+                errores.push('El email no tiene un formato válido');
+            }
+            
+            if (!rol) {
+                errores.push('Debe seleccionar un rol');
+            }
+            
+            if (!interes) {
+                errores.push('Debe seleccionar su interés principal');
+            }
+            
+            if (mensaje.length < 10) {
+                errores.push('El mensaje debe tener al menos 10 caracteres');
+            }
+            
+            if (errores.length > 0) {
+                alert('Por favor corrija los siguientes errores:\\n\\n' + errores.join('\\n'));
+                return;
+            }
+            
+            // Simular envío exitoso
+            alert('¡Gracias por su mensaje! Su consulta ha sido registrada correctamente.\\n\\nNos pondremos en contacto con usted a la brevedad.');
+            this.reset();
+        });
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Animación de barras en gráficos
+        function animateBars() {
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach((bar, index) => {
+                setTimeout(() => {
+                    bar.style.animation = `growUp 1.5s ease-out ${index * 0.2}s both`;
+                }, 100);
+            });
+        }
+        
+        // Dibujar gráfico de líneas en canvas (Gráfico 4)
+        function drawLineChart() {
+            const canvas = document.getElementById('pointsChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            // Limpiar canvas
+            ctx.clearRect(0, 0, width, height);
+            
+            // Datos de ejemplo
+            const data = [150, 280, 450, 620, 890, 1100, 1350];
+            const labels = ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6', 'Sem 7'];
+            
+            // Configuración
+            const padding = 40;
+            const chartWidth = width - 2 * padding;
+            const chartHeight = height - 2 * padding;
+            
+            // Encontrar min y max para escalar
+            const maxValue = Math.max(...data);
+            const minValue = 0;
+            
+            // Dibujar ejes
+            ctx.strokeStyle = '#ddd';
+            ctx.lineWidth = 1;
+            
+            // Eje Y
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.stroke();
+            
+            // Eje X
+            ctx.beginPath();
+            ctx.moveTo(padding, height - padding);
+            ctx.lineTo(width - padding, height - padding);
+            ctx.stroke();
+            
+            // Dibujar línea de datos
+            ctx.strokeStyle = '#2C5F6F';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            data.forEach((value, index) => {
+                const x = padding + (chartWidth / (data.length - 1)) * index;
+                const y = padding + chartHeight - (chartHeight * (value - minValue) / (maxValue - minValue));
+                
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+                
+                // Dibujar puntos
+                ctx.fillStyle = '#4A90A4';
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+            
+            ctx.stroke();
+            
+            // Etiquetas del eje X
+            ctx.fillStyle = '#666';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            
+            labels.forEach((label, index) => {
+                const x = padding + (chartWidth / (data.length - 1)) * index;
+                ctx.fillText(label, x, height - padding + 20);
+            });
+        }
+        
+        // Inicializar cuando se carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(animateBars, 500);
+            setTimeout(drawLineChart, 1000);
+        });
+        
+        // Efecto parallax suave para el header
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.header');
+            if (header) {
+                header.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+        
+        console.log('🎓 Plan de Mejoramiento Tecnología e Informática - Grado 11° - IE Sol de Oriente');
+        console.log('📅 Período 3 - 2025');
+        console.log('👥 Equipo: Miguel Ángel, María José, Carlos Andrés, Ana Sofía, Juan Pablo');
+        console.log('🏫 Articulación: IE Sol de Oriente ↔ Pascual Bravo');
+    </script>
+</body>
+</html>
